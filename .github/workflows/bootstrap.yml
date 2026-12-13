@@ -1,0 +1,12 @@
+name: bootstrap header
+on:
+  push:
+    paths: ['include/servers/**', 'tests/bootstrap-header.sh', '.github/workflows/bootstrap.yml']
+  pull_request:
+    paths: ['include/servers/**', 'tests/bootstrap-header.sh', '.github/workflows/bootstrap.yml']
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tests/bootstrap-header.sh
