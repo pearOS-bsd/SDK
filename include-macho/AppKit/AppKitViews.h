@@ -79,6 +79,8 @@
 @property (readonly, strong) NSAppearance *effectiveAppearance;
 @property (copy) NSString *identifier;
 @property NSFocusRingType focusRingType;
+@property BOOL postsFrameChangedNotifications;
+@property BOOL postsBoundsChangedNotifications;
 @property (readonly, strong) NSScrollView *enclosingScrollView;
 @property (readonly) BOOL inLiveResize;
 @property (readonly) BOOL allowsVibrancy;

@@ -137,6 +137,7 @@
 @property (readonly, copy) NSArray<NSTableColumn *> *tableColumns;
 @property (readonly, copy) NSIndexSet *selectedRowIndexes;
 @property (readonly, copy) NSIndexSet *selectedColumnIndexes;
+@property BOOL usesAutomaticRowHeights;
 @property SEL doubleAction;
 @property (copy) NSArray<NSSortDescriptor *> *sortDescriptors;
 @property (strong) NSTableColumn *highlightedTableColumn;
@@ -443,6 +444,9 @@ extern const CGFloat NSGridViewSizeForContent;
 - (NSArray<NSToolbarItemIdentifier> *)toolbarSelectableItemIdentifiers:(NSToolbar *)toolbar;
 - (void)toolbarWillAddItem:(NSNotification *)notification;
 - (void)toolbarDidRemoveItem:(NSNotification *)notification;
+@end
+@protocol NSToolbarItemValidation <NSObject>
+- (BOOL)validateToolbarItem:(NSToolbarItem *)item;
 @end
 @interface NSToolbarItem : NSObject <NSCopying, NSValidatedUserInterfaceItem, NSMenuItemValidation>
 - (instancetype)initWithItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier;

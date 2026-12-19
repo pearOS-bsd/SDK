@@ -354,6 +354,11 @@ enum { NSColorTypeComponentBased = 0, NSColorTypePattern = 1, NSColorTypeCatalog
 
 @interface NSFontManager : NSObject
 @property (class, readonly) NSFontManager *sharedFontManager;
+- (NSFont *)convertFont:(NSFont *)fontObj;
+- (void)addFontTrait:(id)sender;
+- (void)removeFontTrait:(id)sender;
+- (void)modifyFont:(id)sender;
+- (void)modifyFontViaPanel:(id)sender;
 - (NSFont *)convertFont:(NSFont *)fontObj toHaveTrait:(NSFontTraitMask)trait;
 - (NSFont *)convertFont:(NSFont *)fontObj toNotHaveTrait:(NSFontTraitMask)trait;
 - (NSFont *)convertFont:(NSFont *)fontObj toSize:(CGFloat)size;
@@ -674,3 +679,6 @@ enum { NSRectEdgeMinX = 0, NSRectEdgeMinY = 1, NSRectEdgeMaxX = 2, NSRectEdgeMax
 @property (readonly) NSInteger section;
 @property (readonly) NSInteger item;
 @end
+
+void NSRectClip(NSRect rect);
+void NSUpdateDynamicServices(void);

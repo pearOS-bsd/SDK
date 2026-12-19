@@ -138,6 +138,10 @@
 @property (getter=isRichText) BOOL richText;
 @property BOOL importsGraphics;
 - (void)setString:(NSString *)string;
+- (void)setTextColor:(NSColor *)color range:(NSRange)range;
+- (void)setFont:(NSFont *)font range:(NSRange)range;
+@property NSTextCheckingTypes enabledTextCheckingTypes;
+@property (copy) NSArray<NSString *> *allowedInputSourceLocales;
 - (void)insertText:(id)string replacementRange:(NSRange)replacementRange;
 - (void)setSelectedRange:(NSRange)charRange;
 - (void)setSelectedRange:(NSRange)charRange affinity:(NSInteger)affinity stillSelecting:(BOOL)stillSelectingFlag;
@@ -337,3 +341,19 @@ extern NSAccessibilitySubrole const NSAccessibilitySystemDialogSubrole, NSAccess
 @end
 @interface NSPrintInfo : NSObject <NSCopying, NSSecureCoding>
 @end
+
+@interface NSSharingServicePicker : NSObject
+- (instancetype)initWithItems:(NSArray *)items;
+- (void)showRelativeToRect:(NSRect)rect ofView:(NSView *)view preferredEdge:(NSRectEdge)preferredEdge;
+@end
+@interface NSSharingService (PearAppKitAdds)
++ (NSSharingService *)sharingServiceNamed:(NSString *)serviceName;
+- (void)performWithItems:(NSArray *)items;
+@end
+extern NSString *const NSSharingServiceNameComposeEmail, *const NSSharingServiceNameComposeMessage, *const NSSharingServiceNameAddToSafariReadingList, *const NSSharingServiceNamePostOnTwitter;
+enum { NSRadioModeMatrix = 0, NSHighlightModeMatrix = 1, NSListModeMatrix = 2, NSTrackModeMatrix = 3 };
+@interface NSMatrix (PearAppKitAdds)
+- (instancetype)initWithFrame:(NSRect)frameRect mode:(NSInteger)aMode prototype:(NSCell *)aCell numberOfRows:(NSInteger)rowsHigh numberOfColumns:(NSInteger)colsWide;
+@end
+
+typedef NS_ENUM(NSUInteger, NSSaveOperationType) { NSSaveOperation = 0, NSSaveAsOperation = 1, NSSaveToOperation = 2, NSAutosaveElsewhereOperation = 3, NSAutosaveInPlaceOperation = 4 };

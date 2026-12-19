@@ -3,6 +3,7 @@
 #import <Foundation/Foundation.h>
 #import <Foundation/NSTextCheckingResult.h>
 
+typedef NSString *NSAttributedStringKey;
 typedef NS_ENUM(NSUInteger, NSRoundingMode) { NSRoundPlain, NSRoundDown, NSRoundUp, NSRoundBankers };
 @interface NSDecimalNumberHandler : NSObject <NSDecimalNumberBehaviors, NSSecureCoding>
 + (NSDecimalNumberHandler *)defaultDecimalNumberHandler;
@@ -275,3 +276,82 @@ extern NSString *const NSAppleScriptErrorMessage, *const NSAppleScriptErrorNumbe
 @property NSDateFormatterStyle dateStyle;
 @property NSDateFormatterStyle timeStyle;
 @end
+
+@interface NSTimer (PearFoundationAdds)
++ (NSTimer *)timerWithTimeInterval:(NSTimeInterval)interval repeats:(BOOL)repeats block:(void (^)(NSTimer *timer))block;
+@end
+@interface NSString (PearFoundationCompareAdds)
+- (NSComparisonResult)localizedStandardCompare:(NSString *)string;
+@end
+@interface NSTextCheckingResult (PearFoundationAdds)
+- (NSRange)rangeAtIndex:(NSUInteger)idx;
+@end
+enum { NSURLRequestReloadIgnoringLocalCacheData = 1 };
+
+/* ---- URL sessions ---- */
+@class NSURLSessionConfiguration, NSURLSessionTask, NSURLSessionDataTask;
+@interface NSURLSessionTask : NSObject <NSCopying>
+@property (readonly) NSUInteger taskIdentifier;
+@property (readonly, copy) NSURLRequest *originalRequest;
+@property (readonly, copy) NSURLResponse *response;
+@property (readonly, copy) NSError *error;
+- (void)resume;
+- (void)suspend;
+- (void)cancel;
+@end
+@interface NSURLSessionDataTask : NSURLSessionTask
+@end
+@interface NSURLSession : NSObject
+@property (class, readonly, strong) NSURLSession *sharedSession;
++ (NSURLSession *)sessionWithConfiguration:(NSURLSessionConfiguration *)configuration;
+- (NSURLSessionDataTask *)dataTaskWithRequest:(NSURLRequest *)request completionHandler:(void (^)(NSData *data, NSURLResponse *response, NSError *error))completionHandler;
+- (NSURLSessionDataTask *)dataTaskWithURL:(NSURL *)url completionHandler:(void (^)(NSData *data, NSURLResponse *response, NSError *error))completionHandler;
+- (void)invalidateAndCancel;
+@end
+
+@interface NSProcessInfo (PearFoundationUptimeAdds)
+@property (readonly) NSTimeInterval systemUptime;
+@end
+
+/* ---- uniform type identifiers (the constants UniformTypeIdentifiers exports) ---- */
+@class UTType;
+extern UTType *const UTTypeItem, *const UTTypeContent, *const UTTypeData, *const UTTypeDirectory, *const UTTypeFolder, *const UTTypeApplicationBundle, *const UTTypeApplication, *const UTTypeArchive,
+	*const UTTypeImage, *const UTTypeMovie, *const UTTypeAudio, *const UTTypeVideo, *const UTTypeText, *const UTTypePlainText, *const UTTypeUTF8PlainText, *const UTTypeRTF, *const UTTypeRTFD, *const UTTypeHTML,
+	*const UTTypeJSON, *const UTTypeXML, *const UTTypePDF, *const UTTypePNG, *const UTTypeJPEG, *const UTTypeGIF, *const UTTypeTIFF, *const UTTypeURL, *const UTTypeFileURL, *const UTTypeSourceCode,
+	*const UTTypeUnixExecutable, *const UTTypeDiskImage, *const UTTypeZIP;
+
+@interface NSCache<KeyType, ObjectType> : NSObject
+@property (copy) NSString *name;
+@property NSUInteger totalCostLimit;
+@property NSUInteger countLimit;
+@property BOOL evictsObjectsWithDiscardedContent;
+- (ObjectType)objectForKey:(KeyType)key;
+- (void)setObject:(ObjectType)obj forKey:(KeyType)key;
+- (void)setObject:(ObjectType)obj forKey:(KeyType)key cost:(NSUInteger)g;
+- (void)removeObjectForKey:(KeyType)key;
+- (void)removeAllObjects;
+@end
+@interface NSURL (PearFoundationPathAdds)
+@property (readonly) const char *fileSystemRepresentation;
+@end
+@class NSFileWrapper;
+@interface NSFileWrapper (PearFoundationAdds)
+- (instancetype)initRegularFileWithContents:(NSData *)contents;
+@end
+@interface NSAttributedString (PearFoundationDocumentAdds)
+- (NSData *)dataFromRange:(NSRange)range documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> *)dict error:(NSError **)error;
+- (NSFileWrapper *)fileWrapperFromRange:(NSRange)range documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> *)dict error:(NSError **)error;
+- (NSData *)RTFFromRange:(NSRange)range documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> *)dict;
+- (NSFileWrapper *)RTFDFileWrapperFromRange:(NSRange)range documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> *)dict;
+- (instancetype)initWithPath:(NSString *)path documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> **)dict;
+- (instancetype)initWithRTFDFileWrapper:(NSFileWrapper *)wrapper documentAttributes:(NSDictionary<NSAttributedStringDocumentAttributeKey, id> **)dict;
+- (void)enumerateAttribute:(NSAttributedStringKey)attrName inRange:(NSRange)enumerationRange options:(NSUInteger)opts usingBlock:(void (^)(id value, NSRange range, BOOL *stop))block;
+@end
+@interface NSKeyedUnarchiver (PearFoundationAdds)
++ (id)unarchivedObjectOfClass:(Class)cls fromData:(NSData *)data error:(NSError **)error;
+@end
+
+/* NSRect, NSPoint and NSSize are the CoreGraphics structs: Apple's conversions are the identity */
+static inline NSRect NSRectFromCGRect(CGRect cgrect) { return cgrect; }
+static inline NSPoint NSPointFromCGPoint(CGPoint cgpoint) { return cgpoint; }
+static inline NSSize NSSizeFromCGSize(CGSize cgsize) { return cgsize; }

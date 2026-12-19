@@ -123,6 +123,7 @@
 @property NSImageScaling imageScaling;
 @property (copy) NSColor *contentTintColor;
 @property (strong) NSImageSymbolConfiguration *symbolConfiguration;
+@property BOOL hasDestructiveAction;
 @property NSBezelStyle bezelStyle;
 @property (getter=isBordered) BOOL bordered;
 @property (getter=isTransparent) BOOL transparent;

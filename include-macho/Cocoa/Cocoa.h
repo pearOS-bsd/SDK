@@ -4,4 +4,6 @@
 #import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <pearos/FoundationAdds.h>
+#import <pearos/CoreGraphicsAdds.h>
 #import <AppKit/AppKit.h>
+#import <wsbsd/CGEvent.h>

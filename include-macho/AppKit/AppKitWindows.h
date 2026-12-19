@@ -147,6 +147,8 @@
 - (void)orderOut:(id)sender;
 - (void)orderFrontRegardless;
 - (void)orderWindow:(NSWindowOrderingMode)place relativeTo:(NSInteger)otherWin;
+- (void)performWindowDragWithEvent:(NSEvent *)event;
+- (BOOL)validateMenuItem:(NSMenuItem *)item;
 - (void)makeKeyWindow;
 - (void)makeMainWindow;
 - (void)becomeKeyWindow;
@@ -376,6 +378,9 @@
 - (void)activateFileViewerSelectingURLs:(NSArray<NSURL *> *)fileURLs;
 - (NSURL *)URLForApplicationWithBundleIdentifier:(NSString *)bundleIdentifier;
 - (NSURL *)URLForApplicationToOpenURL:(NSURL *)url;
+- (NSURL *)URLForApplicationToOpenContentType:(UTType *)contentType;
+- (void)setDefaultApplicationAtURL:(NSURL *)applicationURL toOpenContentType:(UTType *)contentType completionHandler:(void (^)(NSError *error))completionHandler;
+- (NSArray<NSURL *> *)URLsForApplicationsToOpenContentType:(UTType *)contentType;
 - (NSArray<NSURL *> *)URLsForApplicationsToOpenURL:(NSURL *)url;
 - (NSString *)fullPathForApplication:(NSString *)appName;
 - (NSString *)absolutePathForAppBundleWithIdentifier:(NSString *)bundleIdentifier;
