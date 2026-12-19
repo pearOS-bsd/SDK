@@ -23,6 +23,7 @@
 
 @interface NSLayoutConstraint : NSObject
 + (NSLayoutConstraint *)constraintWithItem:(id)view1 attribute:(NSLayoutAttribute)attr1 relatedBy:(NSLayoutRelation)relation toItem:(id)view2 attribute:(NSLayoutAttribute)attr2 multiplier:(CGFloat)multiplier constant:(CGFloat)c;
++ (NSArray<NSLayoutConstraint *> *)constraintsWithVisualFormat:(NSString *)format options:(NSUInteger)opts metrics:(NSDictionary<NSString *, id> *)metrics views:(NSDictionary<NSString *, id> *)views;
 + (void)activateConstraints:(NSArray<NSLayoutConstraint *> *)constraints;
 + (void)deactivateConstraints:(NSArray<NSLayoutConstraint *> *)constraints;
 @property NSLayoutPriority priority;

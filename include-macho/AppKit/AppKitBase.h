@@ -7,6 +7,9 @@
 #import <pearos/FoundationAdds.h>
 #import <pearos/CoreGraphicsAdds.h>
 #import <QuartzCore/QuartzCore.h>
+#if __has_include(<Security/AuthorizationTags.h>)
+#import <Security/AuthorizationTags.h>
+#endif
 
 #ifndef NS_ASSUME_NONNULL_BEGIN
 #define NS_ASSUME_NONNULL_BEGIN
@@ -24,7 +27,7 @@
 @protocol NSTextFieldDelegate, NSTextViewDelegate, NSSplitViewDelegate, NSToolbarDelegate, NSTabViewDelegate, NSSearchFieldDelegate, NSDraggingInfo, NSPopoverDelegate, NSSharingServicePickerToolbarItemDelegate;
 @protocol NSCollectionViewDataSource, NSCollectionViewDelegate, NSTextDelegate, NSControlTextEditingDelegate, NSDraggingDestination, NSDraggingSource, NSValidatedUserInterfaceItem, NSAccessibility;
 
-@class NSPrintInfo, NSTableViewRowAction, NSSharingServicePickerToolbarItem, NSGridCell, NSGridRow, NSGridColumn, NSDockTile, NSCollectionViewItem, NSCollectionViewLayout, NSCollectionViewFlowLayout, NSTextAttachment, CALayer, CIFilter, CAAnimation, NSDraggingSession, NSDraggingItem, NSStoryboard, NSLayoutGuide, NSWindowTabGroup, NSStatusBarButton, UTType, NSAppleEventDescriptor, NSAttributedString, NSAffineTransform;
+@class CIContext, NSPrintInfo, NSTableViewRowAction, NSSharingServicePickerToolbarItem, NSGridCell, NSGridRow, NSGridColumn, NSDockTile, NSCollectionViewItem, NSCollectionViewLayout, NSCollectionViewFlowLayout, NSTextAttachment, CALayer, CIFilter, CAAnimation, NSDraggingSession, NSDraggingItem, NSStoryboard, NSLayoutGuide, NSWindowTabGroup, NSStatusBarButton, UTType, NSAppleEventDescriptor, NSAttributedString, NSAffineTransform;
 @protocol NSUserInterfaceItemIdentification <NSObject>
 @property (copy) NSString *identifier;
 @end
@@ -215,7 +218,7 @@ typedef NS_ENUM(NSInteger, NSToolbarItemGroupSelectionMode) { NSToolbarItemGroup
 enum { NSToolbarItemVisibilityPriorityStandard = 0, NSToolbarItemVisibilityPriorityLow = -1000, NSToolbarItemVisibilityPriorityHigh = 1000, NSToolbarItemVisibilityPriorityUser = 2000 };
 typedef NSInteger NSToolbarItemVisibilityPriority;
 extern NSToolbarItemIdentifier const NSToolbarSpaceItemIdentifier, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarShowColorsItemIdentifier, NSToolbarShowFontsItemIdentifier, NSToolbarPrintItemIdentifier,
-	NSToolbarToggleSidebarItemIdentifier, NSToolbarSidebarTrackingSeparatorItemIdentifier, NSToolbarCloudSharingItemIdentifier;
+	NSToolbarToggleSidebarItemIdentifier, NSToolbarToggleInspectorItemIdentifier, NSToolbarSidebarTrackingSeparatorItemIdentifier, NSToolbarCloudSharingItemIdentifier;
 typedef NS_ENUM(NSInteger, NSLayoutAttribute) { NSLayoutAttributeNotAnAttribute = 0, NSLayoutAttributeLeft = 1, NSLayoutAttributeRight = 2, NSLayoutAttributeTop = 3, NSLayoutAttributeBottom = 4, NSLayoutAttributeLeading = 5,
 	NSLayoutAttributeTrailing = 6, NSLayoutAttributeWidth = 7, NSLayoutAttributeHeight = 8, NSLayoutAttributeCenterX = 9, NSLayoutAttributeCenterY = 10, NSLayoutAttributeLastBaseline = 11, NSLayoutAttributeBaseline = 11, NSLayoutAttributeFirstBaseline = 12 };
 typedef NS_ENUM(NSInteger, NSLayoutRelation) { NSLayoutRelationLessThanOrEqual = -1, NSLayoutRelationEqual = 0, NSLayoutRelationGreaterThanOrEqual = 1 };

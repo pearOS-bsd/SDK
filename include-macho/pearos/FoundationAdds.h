@@ -321,7 +321,7 @@ enum { NSURLRequestReloadIgnoringLocalCacheData = 1 };
 extern UTType *const UTTypeItem, *const UTTypeContent, *const UTTypeData, *const UTTypeDirectory, *const UTTypeFolder, *const UTTypeApplicationBundle, *const UTTypeApplication, *const UTTypeArchive,
 	*const UTTypeImage, *const UTTypeMovie, *const UTTypeAudio, *const UTTypeVideo, *const UTTypeText, *const UTTypePlainText, *const UTTypeUTF8PlainText, *const UTTypeRTF, *const UTTypeRTFD, *const UTTypeHTML,
 	*const UTTypeJSON, *const UTTypeXML, *const UTTypePDF, *const UTTypePNG, *const UTTypeJPEG, *const UTTypeGIF, *const UTTypeTIFF, *const UTTypeURL, *const UTTypeFileURL, *const UTTypeSourceCode,
-	*const UTTypeUnixExecutable, *const UTTypeDiskImage, *const UTTypeZIP;
+	*const UTTypeAudiovisualContent, *const UTTypeMPEG4Audio, *const UTTypeQuickTimeMovie, *const UTTypeMPEG4Movie, *const UTTypeMP3, *const UTTypeWAV, *const UTTypeUnixExecutable, *const UTTypeDiskImage, *const UTTypeZIP;
 
 @interface NSCache<KeyType, ObjectType> : NSObject
 @property (copy) NSString *name;
@@ -392,3 +392,23 @@ extern NSString *const NSURLErrorFailingURLErrorKey, *const NSURLErrorFailingURL
 #ifndef kInternetEventClass
 enum { kInternetEventClass = 'GURL', kAEGetURL = 'GURL', kCoreEventClass = 'aevt', kAEOpenApplication = 'oapp', kAEOpenDocuments = 'odoc', kAEQuitApplication = 'quit', keyDirectObject = '----' };
 #endif
+
+NSDictionary *_NSDictionaryOfVariableBindings(NSString *commaSeparatedKeysString, id firstValue, ...);
+#define NSDictionaryOfVariableBindings(...) _NSDictionaryOfVariableBindings(@#__VA_ARGS__, __VA_ARGS__, nil)
+
+@interface NSAppleEventDescriptor (PearFoundationParams)
+- (NSAppleEventDescriptor *)paramDescriptorForKeyword:(uint32_t)keyword;
+@end
+extern NSURLResourceKey const NSURLVolumeNameKey, NSURLVolumeTotalCapacityKey, NSURLVolumeAvailableCapacityKey, NSURLVolumeIsReadOnlyKey, NSURLVolumeLocalizedNameKey;
+@interface NSURL (PearFoundationValues)
+- (NSDictionary<NSURLResourceKey, id> *)resourceValuesForKeys:(NSArray<NSURLResourceKey> *)keys error:(NSError **)error;
+@end
+typedef NS_OPTIONS(NSUInteger, NSVolumeEnumerationOptions) { NSVolumeEnumerationSkipHiddenVolumes = 1UL << 1, NSVolumeEnumerationProduceFileReferenceURLs = 1UL << 2 };
+@interface NSFileManager (PearFoundationVolumes)
+- (NSArray<NSURL *> *)mountedVolumeURLsIncludingResourceValuesForKeys:(NSArray<NSURLResourceKey> *)propertyKeys options:(NSVolumeEnumerationOptions)options;
+@end
+@interface NSFileWrapper (PearFoundationURL)
+- (instancetype)initWithURL:(NSURL *)url options:(NSUInteger)options error:(NSError **)outError;
+@end
+
+enum { NSNotificationSuspensionBehaviorDrop = 1, NSNotificationSuspensionBehaviorCoalesce = 2, NSNotificationSuspensionBehaviorHold = 3, NSNotificationSuspensionBehaviorDeliverImmediately = 4 };

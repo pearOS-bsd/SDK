@@ -16,3 +16,15 @@ void CGPDFContextClose(CGContextRef context);
 
 typedef uint32_t CGWindowImageOption;
 enum { kCGWindowImageDefault = 0, kCGWindowImageBoundsIgnoreFraming = 1 << 0, kCGWindowImageShouldBeOpaque = 1 << 1, kCGWindowImageOnlyShadows = 1 << 2, kCGWindowImageBestResolution = 1 << 3, kCGWindowImageNominalResolution = 1 << 4 };
+
+/* ImageIO property keys */
+extern const CFStringRef kCGImagePropertyExifDictionary, kCGImagePropertyExifDateTimeOriginal, kCGImagePropertyExifDateTimeDigitized, kCGImageSourceCreateThumbnailFromImageAlways,
+	kCGImageSourceCreateThumbnailFromImageIfAbsent, kCGImageSourceThumbnailMaxPixelSize, kCGImageSourceCreateThumbnailWithTransform, kCGImagePropertyPixelWidth, kCGImagePropertyPixelHeight, kCGImagePropertyOrientation;
+
+/* ImageIO and CoreText functions the open headers lack */
+CGImageRef CGImageSourceCreateThumbnailAtIndex(CGImageSourceRef isrc, size_t index, CFDictionaryRef options);
+#ifndef PEAR_CTFONTREF
+#define PEAR_CTFONTREF
+typedef const struct __CTFont *CTFontRef;
+#endif
+CTFontRef CTFontCreateForString(CTFontRef currentFont, CFStringRef string, CFRange range);

@@ -566,6 +566,7 @@ enum { NSColorTypeComponentBased = 0, NSColorTypePattern = 1, NSColorTypeCatalog
 + (void)saveGraphicsState;
 + (void)restoreGraphicsState;
 @property (readonly) CGContextRef CGContext;
+@property (readonly, strong) CIContext *CIContext;
 @property (readonly, getter=isFlipped) BOOL flipped;
 @property BOOL shouldAntialias;
 @property NSInteger imageInterpolation;

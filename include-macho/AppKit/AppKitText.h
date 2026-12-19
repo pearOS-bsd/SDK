@@ -342,6 +342,9 @@ extern NSAccessibilitySubrole const NSAccessibilitySystemDialogSubrole, NSAccess
 @interface NSPrintInfo : NSObject <NSCopying, NSSecureCoding>
 @end
 
+@interface NSSavePanel (PearAppKitTagAdds)
+@property BOOL showsTagField;
+@end
 @interface NSSharingServicePicker : NSObject
 - (instancetype)initWithItems:(NSArray *)items;
 - (void)showRelativeToRect:(NSRect)rect ofView:(NSView *)view preferredEdge:(NSRectEdge)preferredEdge;
@@ -363,4 +366,67 @@ typedef NS_ENUM(NSUInteger, NSSaveOperationType) { NSSaveOperation = 0, NSSaveAs
 @interface NSPrintOperation : NSObject
 @end
 @interface NSDocumentController (PearAppKitCountryAdds)
+@end
+
+typedef NS_ENUM(NSUInteger, NSTextBlockValueType) { NSTextBlockAbsoluteValueType = 0, NSTextBlockPercentageValueType = 1 };
+typedef NS_ENUM(NSUInteger, NSTextBlockDimension) { NSTextBlockWidth = 0, NSTextBlockMinimumWidth = 1, NSTextBlockMaximumWidth = 2, NSTextBlockHeight = 4, NSTextBlockMinimumHeight = 5, NSTextBlockMaximumHeight = 6 };
+typedef NS_ENUM(NSInteger, NSTextBlockLayer) { NSTextBlockPadding = -1, NSTextBlockBorder = 0, NSTextBlockMargin = 1 };
+@interface NSTextBlock : NSObject <NSCopying, NSSecureCoding>
+- (void)setValue:(CGFloat)val type:(NSTextBlockValueType)type forDimension:(NSTextBlockDimension)dimension;
+- (void)setWidth:(CGFloat)val type:(NSTextBlockValueType)type forLayer:(NSTextBlockLayer)layer;
+@property (copy) NSColor *backgroundColor;
+- (void)setBorderColor:(NSColor *)color;
+@end
+@interface NSTextTable : NSTextBlock
+@property NSUInteger numberOfColumns;
+@end
+@interface NSTextTableBlock : NSTextBlock
+- (instancetype)initWithTable:(NSTextTable *)table startingRow:(NSInteger)row rowSpan:(NSInteger)rowSpan startingColumn:(NSInteger)col columnSpan:(NSInteger)colSpan;
+@end
+@interface NSMutableParagraphStyle (PearAppKitBlocks)
+@property (copy) NSArray<NSTextBlock *> *textBlocks;
+@end
+@interface NSTextAttachment : NSObject <NSSecureCoding>
+- (instancetype)initWithFileWrapper:(NSFileWrapper *)fileWrapper;
+@property (strong) NSFileWrapper *fileWrapper;
+@property (strong) NSImage *image;
+@property CGRect bounds;
+@end
+@interface NSAttributedString (PearAppKitAttachment)
++ (NSAttributedString *)attributedStringWithAttachment:(NSTextAttachment *)attachment;
+@end
+typedef NS_ENUM(NSInteger, NSTextFinderAction) { NSTextFinderActionShowFindInterface = 1, NSTextFinderActionNextMatch = 2, NSTextFinderActionPreviousMatch = 3, NSTextFinderActionReplaceAll = 4,
+	NSTextFinderActionReplace = 5, NSTextFinderActionReplaceAndFind = 6, NSTextFinderActionSetSearchString = 7, NSTextFinderActionReplaceAllInSelection = 8, NSTextFinderActionSelectAll = 9,
+	NSTextFinderActionSelectAllInSelection = 10, NSTextFinderActionHideFindInterface = 11, NSTextFinderActionShowReplaceInterface = 12, NSTextFinderActionHideReplaceInterface = 13 };
+@interface NSText (PearAppKitRTF)
+- (NSData *)RTFFromRange:(NSRange)range;
+@end
+@interface NSBrowser : NSControl
+@property (assign) id delegate;
+@property BOOL hasHorizontalScroller;
+@end
+typedef NS_ENUM(NSInteger, NSDocumentChangeType) { NSChangeDone = 0, NSChangeUndone = 1, NSChangeCleared = 2, NSChangeReadOtherContents = 3, NSChangeAutosaved = 4, NSChangeRedone = 5, NSChangeDiscardable = 256 };
+typedef NS_ENUM(NSInteger, NSFontAction) { NSNoFontChangeAction = 0, NSViaPanelFontAction = 1, NSAddTraitFontAction = 2, NSSizeUpFontAction = 3, NSSizeDownFontAction = 4, NSHeavierFontAction = 5,
+	NSLighterFontAction = 6, NSRemoveTraitFontAction = 7 };
+extern NSString *const NSCollectionElementKindSectionHeader, *const NSCollectionElementKindSectionFooter;
+extern NSString *const NSPasteboardURLReadingFileURLsOnlyKey, *const NSPasteboardURLReadingContentsConformToTypesKey;
+@protocol NSCollectionViewElement <NSObject>
+@end
+@protocol NSCollectionViewDelegateFlowLayout <NSCollectionViewDelegate>
+@optional
+- (NSSize)collectionView:(NSCollectionView *)collectionView layout:(NSCollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath;
+- (NSSize)collectionView:(NSCollectionView *)collectionView layout:(NSCollectionViewLayout *)collectionViewLayout referenceSizeForHeaderInSection:(NSInteger)section;
+@end
+@interface NSCollectionViewLayout (PearAppKitLayout)
+- (void)invalidateLayout;
+@end
+@interface NSCollectionViewFlowLayout (PearAppKitHeader)
+@property NSSize headerReferenceSize;
+@property NSSize footerReferenceSize;
+@end
+@interface NSCollectionView (PearAppKitSupplementary)
+- (NSView<NSCollectionViewElement> *)makeSupplementaryViewOfKind:(NSString *)elementKind withIdentifier:(NSUserInterfaceItemIdentifier)identifier forIndexPath:(NSIndexPath *)indexPath;
+- (NSIndexPath *)indexPathForItem:(NSCollectionViewItem *)item;
+- (void)deselectAll:(id)sender;
+- (void)registerClass:(Class)viewClass forSupplementaryViewOfKind:(NSString *)kind withIdentifier:(NSUserInterfaceItemIdentifier)identifier;
 @end
