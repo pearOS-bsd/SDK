@@ -2,6 +2,7 @@
  * implementations are the Mac's Foundation that dyld loads at run time.  Only what the applications of the apps repository use; a name that is missing is added here, not guessed. */
 #import <Foundation/Foundation.h>
 #import <Foundation/NSTextCheckingResult.h>
+#import <Foundation/NSURLCredential.h>
 
 typedef NSString *NSAttributedStringKey;
 typedef NS_ENUM(NSUInteger, NSRoundingMode) { NSRoundPlain, NSRoundDown, NSRoundUp, NSRoundBankers };
@@ -36,6 +37,8 @@ typedef NS_OPTIONS(NSUInteger, NSStringEnumerationOptions) { NSStringEnumeration
 @property (readonly, copy) NSString *currencyCode;
 @property (readonly, copy) NSString *localeIdentifier;
 @property (readonly) BOOL usesMetricSystem;
+@property (readonly, copy) NSString *countryCode;
+@property (readonly, copy) NSString *languageCode;
 @end
 @interface NSDateFormatter (PearFoundationAdds)
 @property (copy) NSLocale *locale;
@@ -355,3 +358,37 @@ extern UTType *const UTTypeItem, *const UTTypeContent, *const UTTypeData, *const
 static inline NSRect NSRectFromCGRect(CGRect cgrect) { return cgrect; }
 static inline NSPoint NSPointFromCGPoint(CGPoint cgpoint) { return cgpoint; }
 static inline NSSize NSSizeFromCGSize(CGSize cgsize) { return cgsize; }
+
+typedef NSString *NSErrorDomain;
+typedef NSString *NSNotificationName;
+
+typedef NS_ENUM(NSInteger, NSURLSessionAuthChallengeDisposition) { NSURLSessionAuthChallengeUseCredential = 0, NSURLSessionAuthChallengePerformDefaultHandling = 1, NSURLSessionAuthChallengeCancelAuthenticationChallenge = 2, NSURLSessionAuthChallengeRejectProtectionSpace = 3 };
+
+/* Network.framework type that WKWebsiteDataStore.h names (an opaque object; the header only passes it) */
+@protocol OS_nw_proxy_config <NSObject>
+@end
+typedef NSObject<OS_nw_proxy_config> *nw_proxy_config_t;
+@interface NSObject (PearFoundationKVOAdds)
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath context:(void *)context;
+@end
+enum { NSURLErrorUnknown = -1, NSURLErrorCancelled = -999, NSURLErrorBadURL = -1000, NSURLErrorTimedOut = -1001, NSURLErrorUnsupportedURL = -1002, NSURLErrorCannotFindHost = -1003,
+	NSURLErrorCannotConnectToHost = -1004, NSURLErrorNetworkConnectionLost = -1005, NSURLErrorNotConnectedToInternet = -1009 };
+extern NSString *const NSURLErrorFailingURLErrorKey, *const NSURLErrorFailingURLStringErrorKey, *const NSURLErrorDomain;
+@interface NSCoder (PearFoundationSecureAdds)
+- (id)decodeObjectOfClass:(Class)aClass forKey:(NSString *)key;
+- (id)decodeObjectOfClasses:(NSSet<Class> *)classes forKey:(NSString *)key;
+@end
+@interface NSKeyedUnarchiver (PearFoundationSetAdds)
++ (id)unarchivedObjectOfClasses:(NSSet<Class> *)classes fromData:(NSData *)data error:(NSError **)error;
+@end
+@interface NSAppleEventManager : NSObject
++ (NSAppleEventManager *)sharedAppleEventManager;
+- (void)setEventHandler:(id)handler andSelector:(SEL)handleEventSelector forEventClass:(uint32_t)eventClass andEventID:(uint32_t)eventID;
+- (void)removeEventHandlerForEventClass:(uint32_t)eventClass andEventID:(uint32_t)eventID;
+@property (readonly, retain) NSAppleEventDescriptor *currentAppleEvent;
+@end
+
+/* Apple Event constants (AEDataModel.h / AERegistry.h) */
+#ifndef kInternetEventClass
+enum { kInternetEventClass = 'GURL', kAEGetURL = 'GURL', kCoreEventClass = 'aevt', kAEOpenApplication = 'oapp', kAEOpenDocuments = 'odoc', kAEQuitApplication = 'quit', keyDirectObject = '----' };
+#endif

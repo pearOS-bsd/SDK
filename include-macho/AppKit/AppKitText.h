@@ -357,3 +357,10 @@ enum { NSRadioModeMatrix = 0, NSHighlightModeMatrix = 1, NSListModeMatrix = 2, N
 @end
 
 typedef NS_ENUM(NSUInteger, NSSaveOperationType) { NSSaveOperation = 0, NSSaveAsOperation = 1, NSSaveToOperation = 2, NSAutosaveElsewhereOperation = 3, NSAutosaveInPlaceOperation = 4 };
+
+@protocol NSTextFinderClient <NSObject>
+@end
+@interface NSPrintOperation : NSObject
+@end
+@interface NSDocumentController (PearAppKitCountryAdds)
+@end
