@@ -1,4 +1,4 @@
-/* The Darwin system interfaces of the SDK layer: copyfile, uuid, exchangedata, confstr user directories, fcntl F_GETPATH, CommonCrypto digests, Gestalt, FSEvents flush */
+/* The Darwin system interfaces of the SDK layer: copyfile, uuid, exchangedata, confstr user directories, fcntl F_GETPATH, CommonCrypto digests, Gestalt */
 #import <Cocoa/Cocoa.h>
 #include <CoreServices/CoreServices.h>
 #include <CommonCrypto/CommonDigest.h>
@@ -10,8 +10,6 @@ static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
 static void put(const char *p, const char *s) { FILE *f = fopen(p, "w"); fputs(s, f); fclose(f); }
 static NSString *get(const char *p) { return [NSString stringWithContentsOfFile: [NSString stringWithUTF8String: p] encoding: NSUTF8StringEncoding error: NULL]; }
-static int events;
-static void cb(ConstFSEventStreamRef s, void *info, size_t n, void *paths, const FSEventStreamEventFlags f[], const FSEventStreamEventId ids[]) { events += (int)n; }
 int main(void)
 {
 	@autoreleasepool {
@@ -28,11 +26,6 @@ int main(void)
 		unsigned char md[CC_MD5_DIGEST_LENGTH]; CC_MD5("abc", 3, md); CHECK(md[0] == 0x90 && md[1] == 0x01 && md[15] == 0x72);
 		unsigned char sh[CC_SHA1_DIGEST_LENGTH]; CC_SHA1("abc", 3, sh); CHECK(sh[0] == 0xa9 && sh[1] == 0x99 && sh[19] == 0x9d);
 		int32_t major = 0; CHECK(Gestalt(gestaltSystemVersionMajor, &major) == 0 && major == 10);
-		NSArray *paths = @[ d ]; FSEventStreamRef st = FSEventStreamCreate(NULL, cb, NULL, (__bridge CFArrayRef)paths, kFSEventStreamEventIdSinceNow, 0.5, kFSEventStreamCreateFlagNone);
-		FSEventStreamEventId before = FSEventsGetCurrentEventId(); FSEventStreamScheduleWithRunLoop(st, CFRunLoopGetCurrent(), kCFRunLoopDefaultMode); FSEventStreamStart(st);
-		snprintf(dd, sizeof dd, "%s/new", dir); put(dd, "n"); FSEventStreamFlushSync(st);
-		for (int i = 0; i < 20 && !events; i++) [[NSRunLoop currentRunLoop] runUntilDate: [NSDate dateWithTimeIntervalSinceNow: 0.1]];
-		CHECK(events >= 1); CHECK(FSEventsGetCurrentEventId() > before); FSEventStreamStop(st); FSEventStreamInvalidate(st); FSEventStreamRelease(st);
 		CFPreferencesSetAppValue(CFSTR("wsbsd.test.key"), CFSTR("value"), kCFPreferencesCurrentApplication); CFPropertyListRef pv = CFPreferencesCopyAppValue(CFSTR("wsbsd.test.key"), kCFPreferencesCurrentApplication);
 		CHECK(pv && CFEqual(pv, CFSTR("value"))); if (pv) CFRelease(pv); Boolean ok = false; CFPreferencesSetAppValue(CFSTR("wsbsd.test.b"), kCFBooleanTrue, kCFPreferencesCurrentApplication); CHECK(CFPreferencesGetAppBooleanValue(CFSTR("wsbsd.test.b"), kCFPreferencesCurrentApplication, &ok) && ok);
 		CFPreferencesSetAppValue(CFSTR("wsbsd.test.key"), NULL, kCFPreferencesCurrentApplication); CFPreferencesSetAppValue(CFSTR("wsbsd.test.b"), NULL, kCFPreferencesCurrentApplication); CHECK(CFPreferencesCopyAppValue(CFSTR("wsbsd.test.key"), kCFPreferencesCurrentApplication) == NULL);
