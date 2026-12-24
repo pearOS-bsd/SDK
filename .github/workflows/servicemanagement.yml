@@ -1,20 +1,12 @@
 name: ServiceManagement stand-ins
 on:
   push:
-    paths: ['src/ServiceManagement.c', 'include/ServiceManagement/**', 'include/Security/**', 'tests/smjob*', '.github/workflows/servicemanagement.yml']
+    paths: ['src/ServiceManagement.c', 'include/ServiceManagement/**', 'tests/smjob*', '.github/workflows/servicemanagement.yml']
   pull_request:
-    paths: ['src/ServiceManagement.c', 'include/ServiceManagement/**', 'include/Security/**', 'tests/smjob*', '.github/workflows/servicemanagement.yml']
+    paths: ['src/ServiceManagement.c', 'include/ServiceManagement/**', 'tests/smjob*', '.github/workflows/servicemanagement.yml']
 jobs:
-  freebsd:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cross-platform-actions/action@v1.7.0
-        with:
-          operating_system: freebsd
-          version: '14.5'
-          shell: sh
-          run: |
-            set -e
-            sudo pkg install -y gnustep-corebase gnustep-make >/dev/null
-            sh tests/smjob.sh
+      - run: sh tests/smjob.sh

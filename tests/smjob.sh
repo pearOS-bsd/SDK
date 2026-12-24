@@ -1,9 +1,7 @@
 #!/bin/sh
-# builds and runs tests/smjob_test.c with src/ServiceManagement.c on FreeBSD (pkg install gnustep-corebase gnustep-make)
+# builds and runs tests/smjob_test.c with src/ServiceManagement.c (macOS: the signatures are checked against Apple's own ServiceManagement.h; the GNUstep package
+# with CoreFoundation headers, gnustep-corebase, is no longer in the FreeBSD 14 repositories)
 set -e
 D="$(cd "$(dirname "$0")/.." && pwd)"; O="$(mktemp -d)"
-. /usr/local/GNUstep/System/Library/Makefiles/GNUstep.sh
-clang -fblocks -I"$D/include" $(gnustep-config --objc-flags) -w -c "$D/src/ServiceManagement.c" -o "$O/sm.o"
-clang -fblocks -I"$D/include" $(gnustep-config --objc-flags) -w -c "$D/tests/smjob_test.c" -o "$O/t.o"
-clang -o "$O/t" "$O/t.o" "$O/sm.o"
+cc -Wall -Wno-deprecated-declarations -I"$D/include" "$D/tests/smjob_test.c" "$D/src/ServiceManagement.c" -o "$O/t" -framework CoreFoundation
 "$O/t"; rm -rf "$O"
