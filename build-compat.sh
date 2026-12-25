@@ -23,6 +23,7 @@ clang $F -fobjc-arc -c "$D/src/TouchBar.m" -o "$OUT/TouchBar.o" 2>&1 | grep -E "
 clang $F -fobjc-arc -c "$D/src/TouchBarItems.m" -o "$OUT/TouchBarItems.o" 2>&1 | grep -E "error" | head
 clang $F -fobjc-arc -c "$D/src/PDFImage.m" -o "$OUT/PDFImage.o" 2>&1 | grep -E "error" | head
 clang $F -fobjc-arc -c "$D/src/UTI.m" -o "$OUT/UTI.o" 2>&1 | grep -E "error" | head
+clang $F -fobjc-arc -c "$D/src/UTIPrivate.m" -o "$OUT/UTIPrivate.o" 2>&1 | grep -E "error" | head
 clang $F -fobjc-arc -c "$D/src/NibSupport.m" -o "$OUT/NibSupport.o" 2>&1 | grep -E "error" | head
 clang $F -fobjc-arc -I"$D/../launchservices" -c "$D/src/WorkspaceIcons.m" -o "$OUT/WorkspaceIcons.o" 2>&1 | grep -E "error" | head
 clang $F -fobjc-arc -I"$D/../launchservices" -c "$D/../launchservices/LSIcon.m" -o "$OUT/LSIcon.o" 2>&1 | grep -E "error" | head
